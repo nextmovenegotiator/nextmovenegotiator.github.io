@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Next Move Negotiator TM - Fast, Safe, Deterministic</title>
+  <meta name="description" content="A deterministic negotiation decision engine that selects one safe, professional next move and script in under five minutes. No accounts, no subscriptions." />
+  <meta property="og:title" content="Next Move Negotiator TM" />
+  <meta property="og:description" content="Answer six quick questions to get one clear, professional negotiation move and script. Deterministic and offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this advice or legal guidance?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It provides informational templates only. You are responsible for your decisions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does it take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most people finish in under five minutes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it use AI or send data?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It runs entirely in your browser with deterministic outputs."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__text">
+      <p class="kicker">Next Move Negotiator<sup>TM</sup></p>
+      <h1>One clear next move, in under five minutes.<sup>TM</sup></h1>
+      <p class="subhead">A deterministic, offline decision engine that gives you one professional move and a copy-ready script with full privacy. No accounts. No subscriptions. No runtime AI.</p>
+      <div class="hero__bullets">
+        <div>100% local; nothing sent, stored, or tracked</div>
+        <div>Six inputs → one recommended move</div>
+        <div>Safe, calm, professional language</div>
+      </div>
+      <div class="hero__actions">
+        <button class="btn btn--primary" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Start the 60‑second flow</button>
+        <button class="btn" onclick="openDetails()">See details</button>
+        <button class="btn" id="btn-demo-tour">Demo tour</button>
+      </div>
+      <div class="trust">
+        <span>Privacy‑first: runs fully offline</span>
+        <span>Deterministic outputs</span>
+        <span>Informational templates only</span>
+      </div>
+    </div>
+    <div class="hero__card">
+      <div class="badge">Demo</div>
+      <div class="price">$3.99</div>
+      <p class="tiny">One‑time purchase. Instant access. No data leaves your device.</p>
+      <button class="btn btn--primary" id="btn-purchase">Purchase</button>
+      <p class="tiny">Demo is fully usable below with no payment gate.</p>
+    </div>
+  </header>
+
+  <section class="card demo-media">
+    <div>
+      <h2>60‑second walkthrough</h2>
+      <p class="helper">See the full flow from inputs to recommendation in a single pass.</p>
+      <video class="demo-media__video" controls playsinline preload="metadata" poster="assets/demo.gif">
+        <source src="assets/demo.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </section>
+
+  <section class="card details" id="details">
+    <div class="details__grid">
+      <div>
+        <h2>What you get</h2>
+        <ul>
+          <li>One recommended next move</li>
+          <li>Copy-ready 3-5 sentence script</li>
+          <li>Two “why this works” bullets</li>
+          <li>One “avoid this” warning</li>
+        </ul>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <ol>
+          <li>Choose your scenario</li>
+          <li>Answer five quick constraints</li>
+          <li>Get next move rec + script</li>
+          <li>Re-adjust decision variables</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Who it is for</h2>
+        <ul>
+          <li>Salary and offer conversations</li>
+          <li>Rent increase responses</li>
+          <li>Freelance scope changes</li>
+          <li>Vendor rate updates</li>
+        </ul>
+      </div>
+    </div>
+    <p class="details__note"><strong>Grounded in negotiation science.</strong> This tool follows widely taught principles popularized by high-profile sources, including Getting to Yes (Fisher and Ury), Kahneman and Tversky’s anchoring and framing research, the Harvard Program on Negotiation’s core frameworks, and Chris Voss’s emphasis on calibrated, low-risk questions. The goal is a clear, professional next move, not pressure tactics.</p>
+    <p class="tiny">Informational templates only. You decide what to send.</p>
+  </section>
+
+  <section class="card compare">
+    <h2>Demo vs Paid</h2>
+    <div class="compare__grid">
+      <div class="compare__col">
+        <h3>Demo</h3>
+        <ul>
+          <li>Full workflow</li>
+          <li>Decision variables explained</li>
+          <li>Sample Recommendation output</li>
+          <li>No export tools</li>
+        </ul>
+      </div>
+      <div class="compare__col compare__col--highlight">
+        <h3>Paid</h3>
+        <ul>
+          <li>Full workflow</li>
+          <li>Tailored recommendation and script</li>
+          <li>Export: PDF, text, email</li>
+          <li>Offline zip for private use</li>
+          <li>Unlimited personal use</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card complexity">
+    <div class="complexity__text">
+      <h2>Cut through decision fatigue</h2>
+      <p>Even within a single scenario, your choices create dozens of permutations. This tool collapses that complexity into one clear move so you do not have to guess.</p>
+      <ul>
+        <li>Deterministic logic, same inputs equal same output</li>
+        <li>Single recommendation, no decision overload</li>
+        <li>Transparent rules you can audit</li>
+      </ul>
+    </div>
+    <div class="complexity__viz" aria-hidden="true">
+      <div class="viz__label">Example move selection pattern for one scenario</div>
+      <div class="viz__grid">
+        <div class="viz__cell label"></div>
+        <div class="viz__cell label">A</div>
+        <div class="viz__cell label">B</div>
+        <div class="viz__cell label">C</div>
+        <div class="viz__cell label">D</div>
+        <div class="viz__cell label">E</div>
+
+        <div class="viz__cell label">Salary</div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c3"></div>
+        <div class="viz__cell c2"></div>
+
+        <div class="viz__cell label">Offer</div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c3"></div>
+
+        <div class="viz__cell label">Rent</div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c3"></div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c1"></div>
+
+        <div class="viz__cell label">Scope</div>
+        <div class="viz__cell c3"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c2"></div>
+
+        <div class="viz__cell label">Vendor</div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c2"></div>
+        <div class="viz__cell c1"></div>
+        <div class="viz__cell c3"></div>
+        <div class="viz__cell c2"></div>
+      </div>
+      <div class="viz__legend">
+        <span>Less often</span>
+        <div class="viz__bar"></div>
+        <span>More often</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="app">
+    <section class="card" id="quiz">
+      <div class="progress">
+        <div class="progress__bar" id="progress-bar"></div>
+      </div>
+      <div class="progress__label" id="progress-label">Step 1 of 6</div>
+
+      <div class="step" id="scenario">
+        <h2>1) Scenario</h2>
+        <div class="options">
+          <label><input type="radio" name="scenario" value="salary_raise" checked /> Salary raise (current job)</label>
+          <label><input type="radio" name="scenario" value="new_offer" /> New job offer negotiation</label>
+          <label><input type="radio" name="scenario" value="rent_increase" /> Rent increase response</label>
+          <label><input type="radio" name="scenario" value="scope_creep" /> Freelance scope creep / pricing pushback</label>
+          <label><input type="radio" name="scenario" value="vendor_increase" /> Vendor/client rate increase</label>
+        </div>
+      </div>
+
+      <div class="step" id="stage" hidden>
+        <h2>2) Stage</h2>
+        <p class="helper">Where the conversation is right now. Initial ask is first request, counter is a reply to their position, final push is your last attempt before moving on.</p>
+        <div class="options">
+          <label><input type="radio" name="stage" value="initial" checked /> Initial ask</label>
+          <label><input type="radio" name="stage" value="counter" /> Counter</label>
+          <label><input type="radio" name="stage" value="final" /> Final push</label>
+        </div>
+      </div>
+
+      <div class="step" id="power" hidden>
+        <h2>3) Power balance</h2>
+        <p class="helper">How much leverage you have relative to the other side right now. Weaker means fewer alternatives, stronger means more options.</p>
+        <div class="options">
+          <label><input type="radio" name="power" value="weaker" /> Weaker</label>
+          <label><input type="radio" name="power" value="equal" checked /> Equal</label>
+          <label><input type="radio" name="power" value="stronger" /> Stronger</label>
+        </div>
+      </div>
+
+      <div class="step" id="deadline" hidden>
+        <h2>4) Deadline pressure</h2>
+        <p class="helper">How urgent a decision is. None means flexible timing, urgent means you must decide soon.</p>
+        <div class="options">
+          <label><input type="radio" name="deadline" value="none" /> None</label>
+          <label><input type="radio" name="deadline" value="moderate" checked /> Moderate</label>
+          <label><input type="radio" name="deadline" value="urgent" /> Urgent</label>
+        </div>
+      </div>
+
+      <div class="step" id="risk" hidden>
+        <h2>5) Risk tolerance</h2>
+        <p class="helper">How much tension you are willing to accept. Conservative favors safety, assertive favors firmer positions.</p>
+        <div class="options">
+          <label><input type="radio" name="risk" value="conservative" /> Conservative</label>
+          <label><input type="radio" name="risk" value="neutral" checked /> Neutral</label>
+          <label><input type="radio" name="risk" value="assertive" /> Assertive</label>
+        </div>
+      </div>
+
+      <div class="step" id="relationship" hidden>
+        <h2>6) Relationship importance</h2>
+        <p class="helper">How important the long-term relationship is. High means you prioritize preserving goodwill.</p>
+        <div class="options">
+          <label><input type="radio" name="relationship" value="low" /> Low</label>
+          <label><input type="radio" name="relationship" value="medium" checked /> Medium</label>
+          <label><input type="radio" name="relationship" value="high" /> High</label>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="btn-prev">Back</button>
+        <button class="btn btn--primary" id="btn-next">Next</button>
+      </div>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h2>Recommended Move</h2>
+      <p class="move move--highlight" id="result-move"></p>
+      <p class="helper" id="result-rationale"></p>
+      <p class="helper" id="result-plain"></p>
+
+      <h3>Script</h3>
+      <div class="script" id="result-script"></div>
+      <button class="btn btn--primary" id="btn-copy">Copy script</button>
+      <p class="helper demo-note" id="demo-copy-note" hidden>Copy is disabled in the demo. Purchase to unlock.</p>
+
+      <div class="result-grid">
+        <div>
+          <h4>Why this works</h4>
+          <ul>
+            <li id="result-why-1"></li>
+            <li id="result-why-2"></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Don’t do this</h4>
+          <p id="result-avoid"></p>
+        </div>
+      </div>
+
+      <div class="followup">
+        <h4>If they say no</h4>
+        <p id="result-followup"></p>
+      </div>
+
+      <div class="adjust">
+        <h4>Adjust inputs</h4>
+        <p class="helper">Keep the same scenario and adjust other inputs to see how the recommendation changes.</p>
+        <div class="adjust__grid">
+          <label>Stage
+            <div class="slider slider--compact">
+              <div class="slider__current" id="adjust-stage-value"></div>
+              <input type="range" id="adjust-stage" min="0" max="2" step="1" />
+              <div class="slider__labels">
+                <span>Initial</span>
+                <span>Counter</span>
+                <span>Final</span>
+              </div>
+            </div>
+          </label>
+          <label>Power balance
+            <div class="slider slider--compact">
+              <div class="slider__current" id="adjust-power-value"></div>
+              <input type="range" id="adjust-power" min="0" max="2" step="1" />
+              <div class="slider__labels">
+                <span>Weaker</span>
+                <span>Equal</span>
+                <span>Stronger</span>
+              </div>
+            </div>
+          </label>
+          <label>Deadline pressure
+            <div class="slider slider--compact">
+              <div class="slider__current" id="adjust-deadline-value"></div>
+              <input type="range" id="adjust-deadline" min="0" max="2" step="1" />
+              <div class="slider__labels">
+                <span>None</span>
+                <span>Moderate</span>
+                <span>Urgent</span>
+              </div>
+            </div>
+          </label>
+          <label>Risk tolerance
+            <div class="slider slider--compact">
+              <div class="slider__current" id="adjust-risk-value"></div>
+              <input type="range" id="adjust-risk" min="0" max="2" step="1" />
+              <div class="slider__labels">
+                <span>Conservative</span>
+                <span>Neutral</span>
+                <span>Assertive</span>
+              </div>
+            </div>
+          </label>
+          <label>Relationship importance
+            <div class="slider slider--compact">
+              <div class="slider__current" id="adjust-relationship-value"></div>
+              <input type="range" id="adjust-relationship" min="0" max="2" step="1" />
+              <div class="slider__labels">
+                <span>Low</span>
+                <span>Medium</span>
+                <span>High</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="export">
+        <h4>Export</h4>
+        <p class="helper">Print or save as PDF using your browser. You can also copy text or open a draft email.</p>
+        <p class="helper demo-note" id="demo-note" hidden>Export is disabled in the demo. Purchase to unlock export.</p>
+        <div class="export__actions">
+          <button class="btn" id="btn-print-export">Print</button>
+          <button class="btn" id="btn-pdf-export">Save as PDF</button>
+          <button class="btn" id="btn-text-export">Download text</button>
+          <button class="btn" id="btn-email-export">Open email draft</button>
+        </div>
+        <button class="btn btn--primary export__cta" id="btn-purchase-export" hidden>Purchase to unlock export</button>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="btn-restart">Run again</button>
+      </div>
+
+      <p class="disclaimer">Informational templates only. Not legal or financial advice.</p>
+    </section>
+  </main>
+
+  <section class="faq card align" id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Is this safe to use at work?</summary>
+      <p>It is designed for professional, low‑risk language. You decide what to send.</p>
+    </details>
+    <details>
+      <summary>Does it store my data?</summary>
+      <p>No. It runs entirely in your browser.</p>
+    </details>
+    <details>
+      <summary>Can I customize the script?</summary>
+      <p>Yes. Use the output as a starting point and adjust specifics like numbers or dates.</p>
+    </details>
+  </section>
+
+  <footer class="footer">
+    <p>Keywords: negotiation script, salary negotiation template, rent increase response, freelance scope creep response, vendor rate increase letter</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
